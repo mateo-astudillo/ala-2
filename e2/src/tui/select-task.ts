@@ -1,7 +1,7 @@
 import prompts from "prompts";
 import { onCancel } from "./utils.js";
 
-export async function selectTaskMenu(choices: { title: string, value: string }[]) {
+export function selectTaskMenu(choices: { title: string, value: string }[]) {
   return prompts(
     {
       type: "select",
@@ -14,7 +14,7 @@ export async function selectTaskMenu(choices: { title: string, value: string }[]
   );
 }
 
-export async function editTaskConfirm() {
+export function editTaskConfirm() {
   return prompts(
     {
       type: "toggle",

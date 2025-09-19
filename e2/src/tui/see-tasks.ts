@@ -1,7 +1,7 @@
 import prompts from "prompts";
-import { onCancel } from "./utils.js"; 
+import { onCancel } from "./utils.js";
 
-export function seeTasksMenu(disabled = { "toDo": false, "inProgress": false, "done": false }) {
+export function seeTasksMenu(disabled = { toDo: false, inProgress: false, done: false }) {
   return prompts(
     {
       type: "select",

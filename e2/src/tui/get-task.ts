@@ -1,17 +1,15 @@
 import prompts from "prompts";
 import { statusIndex, diffucultyIndex, validate, validateTitle, onCancel, hint } from "./utils.js";
-import { Task } from "../tasks/task.js";
+import { TaskDTO } from "../tasks/task.js";
 
 
-export async function getTask(taskTitles: string[], task: Task = {
+export function getTask(taskTitles: string[], task: TaskDTO = {
   title: "Mi tarea",
   description: "sin descripción",
   status: "to do",
   difficulty: "easy",
-  createdAt: new Date(),
-  updatedAt: new Date(),
   dueDate: new Date()
-}) {
+}): Promise<TaskDTO> {
   return prompts([
     {
       type: "text",

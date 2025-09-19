@@ -1,17 +1,13 @@
 import { seeTasksMenu } from "../tui/see-tasks.js"
-import { selectTask } from "../tasks/select.js"
-import { imt } from "../app.js"; 
-
-// HACK
 import { AnswersWithCancel } from "../tui/utils.js";
+import { selectTask } from "../tasks/select.js"
+import { filterByStatus, someStatus, TaskList } from "../task-list.js";
 
-export async function seeTasks() {
-
-  // FIXME some
+export async function seeTasks(taskList: TaskList) {
   const disabled = {
-    toDo: !imt.some(t=> t.status === "to do"),
-    inProgress: !imt.some(t=> t.status === "in progress"),
-    done: !imt.some(t=> t.status === "done"),
+    toDo: !someStatus(taskList, "to do"),
+    inProgress: !someStatus(taskList, "in progress"),
+    done: !someStatus(taskList, "done"),
   };
 
   const answer: AnswersWithCancel = await seeTasksMenu(disabled);
@@ -19,9 +15,8 @@ export async function seeTasks() {
   if (answer.filter === "back" || answer?.cancelled)
     return
 
-  await selectTask((answer.filter !== "all")
-    // FIXME filter
-    ? imt.filter(t => t.status === answer.filter)
-    : imt
+  await selectTask(taskList, (answer.filter !== "all")
+    ? filterByStatus(taskList, answer.filter)
+    : taskList
   );
 }

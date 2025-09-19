@@ -2,7 +2,7 @@ import prompts from "prompts";
 import { validate, onCancel } from "./utils.js";
 
 
-export async function searchTaskOption() {
+export function searchTaskOption() {
   return prompts(
     {
       type: "text",
